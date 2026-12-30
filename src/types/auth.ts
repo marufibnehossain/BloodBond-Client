@@ -1,0 +1,21 @@
+import type { auth } from "../lib/auth";
+import type { BloodGroup } from "./user";
+
+export type AuthSession = typeof auth.$Infer.Session;
+export type AuthUser = AuthSession["user"];
+
+export interface RegisterInput {
+    name: string;
+    email: string;
+    image: string;
+    bloodGroup: BloodGroup;
+    district: string;
+    upazila: string;
+    password: string;
+    confirmPassword: string;
+}
+
+export interface LoginInput {
+    email: string;
+    password: string;
+}
