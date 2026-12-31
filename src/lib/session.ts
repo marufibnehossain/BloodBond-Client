@@ -8,8 +8,6 @@ export const getServerSession = async () => {
 
     return auth.api.getSession({
         headers: await headers(),
-        query: {
-            disableCookieCache: true
-        }
+        query: { disableCookieCache: true }
     });
 };
