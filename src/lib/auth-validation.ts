@@ -1,5 +1,5 @@
 import { BLOOD_GROUPS } from "../types/user";
-import type { RegisterFormData, RegisterFormErrors } from "../types/auth";
+import type { RegisterFormData, RegisterFormErrors, LoginInput, LoginFormErrors } from "../types/auth";
 import { isValidLocation } from "./locations";
 import { validateUploadImage } from "./image";
 
@@ -28,6 +28,19 @@ export const validateRegistration = (data: RegisterFormData): RegisterFormErrors
         errors.confirmPassword = "Please confirm your password.";
     } else if (data.password !== data.confirmPassword) {
         errors.confirmPassword = "Passwords do not match.";
+    }
+    return errors;
+};
+
+export const validateLogin = (data: LoginInput): LoginFormErrors => {
+    const errors: LoginFormErrors = {};
+    const email = data.email.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) errors.email = "Please enter a valid email address.";
+    if (!data.password) {
+        errors.password = "Please enter your password.";
+    } else if (data.password.length > 128) {
+        errors.password = "Password must not exceed 128 characters.";
     }
     return errors;
 };

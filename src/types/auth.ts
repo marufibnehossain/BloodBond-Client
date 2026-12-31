@@ -32,3 +32,5 @@ export interface LoginInput {
     email: string;
     password: string;
 }
+
+export type LoginFormErrors = Partial<Record<keyof LoginInput, string>>;
