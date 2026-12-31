@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -12,6 +12,7 @@ import PasswordInput from "./PasswordInput";
 import { authClient } from "../../lib/auth-client";
 import { validateLogin } from "../../lib/auth-validation";
 import type { LoginInput, LoginFormErrors } from "../../types/auth";
+import { getSafeRedirect } from "../../lib/redirect";
 
 const initialFormData: LoginInput = {
     email: "",
@@ -20,6 +21,8 @@ const initialFormData: LoginInput = {
 
 export default function LoginForm() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const destination = getSafeRedirect(searchParams.get("redirect"));
     const [formData, setFormData] = useState<LoginInput>(initialFormData);
     const [errors, setErrors] = useState<LoginFormErrors>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,7 +58,7 @@ export default function LoginForm() {
                 throw new Error(error.message || "Unable to sign in. Please try again.");
             }
             toast.success("Welcome back to BloodBond!");
-            router.replace("/");
+            router.replace(destination);
             router.refresh();
         } catch (error) {
             const message = error instanceof Error ? error.message : "Login failed. Please try again.";
@@ -86,7 +89,7 @@ export default function LoginForm() {
                 {isSubmitting ? "Signing in..." : "Sign in"}
                 {!isSubmitting && <ArrowRight className="size-4" />}
             </Button>
-            <p className="text-center text-sm text-muted-foreground">Don&apos;t have an account? <Link href="/sign-up" className="font-semibold text-primary hover:underline">Become a donor</Link></p>
+            <p className="text-center text-sm text-muted-foreground">Don&apos;t have an account? <Link href={`/sign-up?redirect=${encodeURIComponent(destination)}`} className="font-semibold text-primary hover:underline">Become a donor</Link></p>
         </form>
     );
 }

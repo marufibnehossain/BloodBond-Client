@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -17,6 +17,7 @@ import { validateRegistration } from "../../lib/auth-validation";
 import { districts, getUpazilasByDistrict } from "../../lib/locations";
 import { BLOOD_GROUPS, type BloodGroup } from "../../types/user";
 import type { RegisterFormData, RegisterFormErrors } from "../../types/auth";
+import { getSafeRedirect } from "../../lib/redirect";
 
 const initialFormData: RegisterFormData = {
     name: "",
@@ -31,6 +32,8 @@ const initialFormData: RegisterFormData = {
 
 export default function RegisterForm() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const destination = getSafeRedirect(searchParams.get("redirect"));
     const [formData, setFormData] = useState<RegisterFormData>(initialFormData);
     const [errors, setErrors] = useState<RegisterFormErrors>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,7 +94,7 @@ export default function RegisterForm() {
 
             if (error) throw new Error(error.message || "Unable to create your account.");
             toast.success("Welcome to BloodBond! Your account has been created.");
-            router.replace("/");
+            router.replace(destination);
             router.refresh();
         } catch (error) {
             const message = error instanceof Error ? error.message : "Registration failed. Please try again.";
@@ -166,7 +169,7 @@ export default function RegisterForm() {
                 {isSubmitting ? submitStage : isProcessingAvatar ? "Processing profile photo..." : "Create account"}
                 {!isSubmitting && !isProcessingAvatar && <ArrowRight className="size-4" />}
             </Button>
-            <p className="text-center text-sm text-muted-foreground">Already have an account? <Link href="/sign-in" className="font-semibold text-primary hover:underline">Sign in</Link></p>
+            <p className="text-center text-sm text-muted-foreground">Already have an account? <Link href={`/sign-in?redirect=${encodeURIComponent(destination)}`} className="font-semibold text-primary hover:underline">Sign in</Link></p>
         </form>
     );
 }
