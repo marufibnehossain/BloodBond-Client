@@ -81,7 +81,7 @@ export default function LoginForm() {
                 </div>
             </fieldset>
             {submitError && <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-sm text-destructive">{submitError}</p>}
-            <Button type="submit" className="h-11 w-full" disabled={isSubmitting}>
+            <Button type="submit" className="h-11 w-full cursor-pointer" disabled={isSubmitting}>
                 {isSubmitting && <LoaderCircle className="size-4 animate-spin" />}
                 {isSubmitting ? "Signing in..." : "Sign in"}
                 {!isSubmitting && <ArrowRight className="size-4" />}
