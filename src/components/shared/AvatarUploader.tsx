@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { compressAvatar } from "../../lib/compress-image";
 import type { AvatarUploaderProps } from "../../types/image";
 
-export default function AvatarUploader({ value, onChange, disabled = false }: AvatarUploaderProps) {
+export default function AvatarUploader({ value, onChange, onProcessingChange, disabled = false }: AvatarUploaderProps) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState("");
     const [isCompressing, setIsCompressing] = useState(false);
@@ -34,6 +34,7 @@ export default function AvatarUploader({ value, onChange, disabled = false }: Av
         if (!file) return;
         setError("");
         setIsCompressing(true);
+        onProcessingChange?.(true);
 
         try {
             const optimizedImage = await compressAvatar(file);
@@ -42,6 +43,7 @@ export default function AvatarUploader({ value, onChange, disabled = false }: Av
             setError(error instanceof Error ? error.message : "Unable to process the image.");
         } finally {
             setIsCompressing(false);
+            onProcessingChange?.(false);
         }
     };
 

@@ -15,6 +15,19 @@ export interface RegisterInput {
     confirmPassword: string;
 }
 
+export interface RegisterFormData {
+    name: string;
+    email: string;
+    avatar: File | null;
+    bloodGroup: BloodGroup | "";
+    district: string;
+    upazila: string;
+    password: string;
+    confirmPassword: string;
+}
+
+export type RegisterFormErrors = Partial<Record<keyof RegisterFormData, string>>;
+
 export interface LoginInput {
     email: string;
     password: string;

@@ -22,5 +22,5 @@ export const connectMongoDB = async () => {
     return client;
 };
 
-export const db = client.db("bloodbond");
+export const db = client.db("BloodBond");
 export { client };

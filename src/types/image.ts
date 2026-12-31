@@ -20,5 +20,6 @@ export interface ImgBBResponse {
 export interface AvatarUploaderProps {
     value: File | null;
     onChange: (file: File | null) => void;
+    onProcessingChange?: (processing: boolean) => void;
     disabled?: boolean;
 }

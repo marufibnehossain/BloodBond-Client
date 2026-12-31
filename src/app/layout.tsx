@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "../components/ui/sonner";
 
 const inter = Inter({
     variable: "--font-inter",
@@ -26,7 +27,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
-            <body className="min-h-screen font-sans antialiased">{children}</body>
+            <body className="min-h-screen font-sans antialiased">
+                {children}
+                <Toaster position="top-right" richColors closeButton theme="light" />
+            </body>
         </html>
     );
 }
