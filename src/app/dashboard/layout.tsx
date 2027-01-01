@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
 import { requireAuth } from "../../lib/require-auth";
+import DashboardShell from "../../components/dashboard/DashboardShell";
 
-export default async function DashboardLayout({ children }: { children: ReactNode }) {
-    await requireAuth("/dashboard");
+interface DashboardLayoutProps {
+    children: ReactNode;
+}
 
-    return <>{children}</>;
+export default async function DashboardLayout({ children }: DashboardLayoutProps) {
+    const user = await requireAuth("/dashboard");
+
+    return <DashboardShell user={user}>{children}</DashboardShell>;
 }
