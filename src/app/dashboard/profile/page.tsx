@@ -1,8 +1,12 @@
-import ProtectedPagePreview from "../../../components/shared/ProtectedPagePreview";
+import type { Metadata } from "next";
 import { requireAuth } from "../../../lib/require-auth";
+import ProfileManager from "../../../components/dashboard/profile/ProfileManager";
+
+export const metadata: Metadata = {
+    title: "My Profile"
+};
 
 export default async function ProfilePage() {
-    const user = await requireAuth("/dashboard/profile");
-
-    return <ProtectedPagePreview title="My profile" user={user} />;
+    await requireAuth("/dashboard/profile");
+    return <ProfileManager />;
 }
