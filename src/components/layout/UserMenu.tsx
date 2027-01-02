@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronDown, LayoutDashboard, UserRound } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import LogoutButton from "../auth/LogoutButton";
 import type { AuthUser } from "../../types/auth";
 
@@ -25,19 +25,21 @@ export default function UserMenu({ user }: UserMenuProps) {
                 <ChevronDown className="size-4 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
-                <DropdownMenuLabel>
-                    <div className="space-y-1">
-                        <p className="truncate text-sm font-semibold">{user.name}</p>
-                        <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
-                        <p className="text-xs font-medium capitalize text-primary">{user.role}</p>
-                    </div>
-                </DropdownMenuLabel>
+                <DropdownMenuGroup>
+                    <DropdownMenuLabel>
+                        <div className="space-y-1">
+                            <p className="truncate text-sm font-semibold">{user.name}</p>
+                            <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
+                            <p className="text-xs font-medium capitalize text-primary">{user.role}</p>
+                        </div>
+                    </DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem render={<Link href="/dashboard" />}>
+                <DropdownMenuItem nativeButton={false} render={<Link href="/dashboard" />}>
                     <LayoutDashboard className="size-4" />
                     Dashboard
                 </DropdownMenuItem>
-                <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+                <DropdownMenuItem nativeButton={false} render={<Link href="/dashboard/profile" />}>
                     <UserRound className="size-4" />
                     My Profile
                 </DropdownMenuItem>

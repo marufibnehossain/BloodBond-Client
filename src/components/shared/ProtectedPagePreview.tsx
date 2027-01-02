@@ -29,8 +29,8 @@ export default function ProtectedPagePreview({ title, user }: ProtectedPagePrevi
                         </div>
                     </div>
                     <div className="flex flex-wrap gap-3">
-                        <Button variant="outline" render={<Link href="/dashboard" />}>Dashboard</Button>
-                        <Button variant="outline" render={<Link href="/" />}>Home</Button>
+                        <Button nativeButton={false} variant="outline" render={<Link href="/dashboard" />}>Dashboard</Button>
+                        <Button nativeButton={false} variant="outline" render={<Link href="/" />}>Home</Button>
                         <LogoutButton />
                     </div>
                 </CardContent>

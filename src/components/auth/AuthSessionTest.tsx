@@ -42,8 +42,8 @@ export default function AuthSessionTest() {
                 <CardContent className="space-y-4">
                     <p className="text-sm text-muted-foreground">You are not currently authenticated.</p>
                     <div className="flex flex-wrap gap-3">
-                        <Button render={<Link href="/sign-in" />}>Sign in</Button>
-                        <Button variant="outline" render={<Link href="/sign-up" />}>Register</Button>
+                        <Button nativeButton={false} render={<Link href="/sign-in" />}>Sign in</Button>
+                        <Button nativeButton={false} variant="outline" render={<Link href="/sign-up" />}>Register</Button>
                     </div>
                 </CardContent>
             </Card>

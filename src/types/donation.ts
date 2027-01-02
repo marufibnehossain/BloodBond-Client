@@ -58,3 +58,10 @@ export interface DonationRequestsResponse {
 export type DonationManagementAction =
     | { request: DonationRequest; type: "delete" }
     | { request: DonationRequest; type: "status"; value: FinalDonationStatus };
+
+export type PublicDonationRequest = Pick<DonationRequest, "id" | "recipientName" | "recipientDistrict" | "recipientUpazila" | "bloodGroup" | "donationDate" | "donationTime" | "status">;
+
+export interface PublicDonationRequestsResponse {
+    requests: PublicDonationRequest[];
+    pagination: Pagination;
+}

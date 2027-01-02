@@ -9,12 +9,15 @@ import { getDonationRequest } from "../../../lib/api/donation";
 import { getDistrictName, getUpazilaName } from "../../../lib/locations";
 import { formatDonationDate, formatDonationTime } from "../../../lib/donation-date";
 import type { DonationRequest } from "../../../types/donation";
+import DonateAction from "../../donations/DonateAction";
+import type { AuthUser } from "../../../types/auth";
 
 interface DonationRequestDetailsProps {
     id: string;
+    user: AuthUser;
 }
 
-export default function DonationRequestDetails({ id }: DonationRequestDetailsProps) {
+export default function DonationRequestDetails({ id, user }: DonationRequestDetailsProps) {
     const [request, setRequest] = useState<DonationRequest | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
@@ -38,6 +41,13 @@ export default function DonationRequestDetails({ id }: DonationRequestDetailsPro
         return () => { cancelled = true; };
     }, [id, reloadKey]);
 
+    const refreshRequest = () => {
+        setError("");
+        setRequest(null);
+        setIsLoading(true);
+        setReloadKey(previous => previous + 1);
+    };
+
     if (isLoading) return <div role="status" className="flex min-h-64 items-center justify-center gap-3 text-sm text-muted-foreground"><LoaderCircle className="size-5 animate-spin text-primary" /> Loading donation request...</div>;
 
     if (error || !request) {
@@ -46,7 +56,12 @@ export default function DonationRequestDetails({ id }: DonationRequestDetailsPro
                 <AlertCircle className="size-9 text-destructive" />
                 <h2 className="font-semibold">Donation request unavailable</h2>
                 <p role="alert" className="text-sm text-muted-foreground">{error}</p>
-                <Button variant="outline" onClick={() => { setError(""); setIsLoading(true); setReloadKey(previous => previous + 1); }}>Try Again</Button>
+                <div className="flex flex-wrap justify-center gap-3">
+                    <Button nativeButton={false} variant="outline" render={<Link href="/donation-requests" />}>Browse Requests</Button>
+                    <Button nativeButton={false} onClick={refreshRequest}>
+                        Try Again
+                    </Button>
+                </div>
             </section>
         );
     }
@@ -108,7 +123,11 @@ export default function DonationRequestDetails({ id }: DonationRequestDetailsPro
                     <p className="wrap-break-word text-sm text-muted-foreground">{request.donor.email}</p>
                 </section>
             )}
-            <Button variant="outline" render={<Link href="/dashboard" />}>Back to Dashboard</Button>
+            <DonateAction user={user} request={request} onConfirmed={setRequest} onUnavailable={refreshRequest} />
+            <div className="flex flex-wrap gap-3">
+                <Button nativeButton={false} variant="outline" render={<Link href="/donation-requests" />}>Browse Requests</Button>
+                <Button nativeButton={false} variant="outline" render={<Link href="/dashboard" />}>Back to Dashboard</Button>
+            </div>
         </div>
     );
 }

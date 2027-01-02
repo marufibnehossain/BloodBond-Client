@@ -18,11 +18,11 @@ export default function Hero() {
                     </h1>
                     <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">BloodBond connects people in need with a community of willing blood donors. Find potential donors near you, request blood and become part of something that saves lives.</p>
                     <div className="flex flex-col gap-3 sm:flex-row">
-                        <Button size="lg" className="h-12 px-6" render={<Link href="/sign-up" />}>
+                        <Button nativeButton={false} size="lg" className="h-12 px-6" render={<Link href="/sign-up" />}>
                             Join as Donor
                             <ArrowRight className="size-4" />
                         </Button>
-                        <Button variant="outline" size="lg" className="h-12 bg-background px-6" render={<Link href="/search" />}>
+                        <Button nativeButton={false} variant="outline" size="lg" className="h-12 bg-background px-6" render={<Link href="/search" />}>
                             <Search className="size-4" />
                             Find Donors
                         </Button>

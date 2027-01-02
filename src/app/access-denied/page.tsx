@@ -23,8 +23,8 @@ export default function AccessDeniedPage() {
                     <p className="leading-relaxed text-muted-foreground">You do not have permission to access this page. Your account role or current account status may restrict this action.</p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-                    <Button render={<Link href="/dashboard" />}><LayoutDashboard className="size-4" /> Dashboard</Button>
-                    <Button variant="outline" render={<Link href="/" />}><ArrowLeft className="size-4" /> Back to home</Button>
+                    <Button nativeButton={false} render={<Link href="/dashboard" />}><LayoutDashboard className="size-4" /> Dashboard</Button>
+                    <Button variant="outline" nativeButton={false} render={<Link href="/" />}><ArrowLeft className="size-4" /> Back to home</Button>
                 </div>
                 <p className="text-xs text-muted-foreground">If you believe this is a mistake, please contact the administrator.</p>
             </div>

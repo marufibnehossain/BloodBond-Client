@@ -12,10 +12,10 @@ interface DonationRequestDetailsPageProps {
 
 export default async function DonationRequestDetailsPage({ params }: DonationRequestDetailsPageProps) {
     const { id } = await params;
-    await requireAuth(`/donation-requests/${id}`);
+    const user = await requireAuth(`/donation-requests/${id}`);
     return (
         <section className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
-            <DonationRequestDetails key={id} id={id} />
+            <DonationRequestDetails key={id} id={id} user={user} />
         </section>
     );
 }

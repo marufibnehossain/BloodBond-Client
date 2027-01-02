@@ -115,7 +115,7 @@ export default function DonationRequestsManager({ user, mode, recent = false }: 
         <>
             {!recent && (
                 <DashboardPageHeader title={mode === "personal" ? "My Donation Requests" : "All Donation Requests"} description={mode === "personal" ? "View and manage your blood donation requests." : "Manage blood donation requests across BloodBond."} action={canCreate ? (
-                    <Button render={<Link href="/dashboard/create-donation-request" />}><Plus className="size-4" /> Create Request</Button>
+                    <Button nativeButton={false} render={<Link href="/dashboard/create-donation-request" />}><Plus className="size-4" /> Create Request</Button>
                 ) : undefined} />
             )}
             <section className="min-w-0 rounded-2xl border bg-card">
@@ -151,7 +151,7 @@ export default function DonationRequestsManager({ user, mode, recent = false }: 
                         <DonationRequestsTable requests={data.requests} role={user.role as UserRole} disabled={isUpdating} onAction={setPendingAction} />
                         {recent ? (
                             <div className="flex justify-end border-t p-4">
-                                <Button variant="outline" render={<Link href="/dashboard/my-donation-requests" />}>View All My Requests</Button>
+                                <Button nativeButton={false} variant="outline" render={<Link href="/dashboard/my-donation-requests" />}>View All My Requests</Button>
                             </div>
                         ) : <DashboardPagination pagination={data.pagination} disabled={isUpdating} onPageChange={changePage} />}
                     </>

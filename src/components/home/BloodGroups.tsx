@@ -22,7 +22,7 @@ export default function BloodGroups() {
                 ))}
             </div>
             <div className="mt-8 text-center">
-                <Button variant="outline" render={<Link href="/search" />}>
+                <Button nativeButton={false} variant="outline" render={<Link href="/search" />}>
                     Search Blood Donors
                     <ArrowRight className="size-4" />
                 </Button>

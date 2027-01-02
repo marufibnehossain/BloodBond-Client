@@ -40,7 +40,7 @@ export default function JWTTest() {
 
     if (isPending) return <p className="text-sm text-muted-foreground">Checking session...</p>;
     if (sessionError) return <p className="text-sm text-destructive">Unable to retrieve authentication session.</p>;
-    if (!isAuthenticated || !user) return <Button render={<Link href="/sign-in" />}>Sign in to test JWT</Button>;
+    if (!isAuthenticated || !user) return <Button nativeButton={false} render={<Link href="/sign-in" />}>Sign in to test JWT</Button>;
 
     return (
         <Card className="w-full max-w-lg">

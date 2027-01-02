@@ -25,11 +25,11 @@ export default function DonationActions({ request, role, disabled = false, onAct
                 <Ellipsis className="size-5" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem render={<Link href={`/donation-requests/${request.id}`} />}>
+                <DropdownMenuItem nativeButton={false} render={<Link href={`/donation-requests/${request.id}`} />}>
                     <Eye className="size-4" /> View Details
                 </DropdownMenuItem>
                 {canEdit && (
-                    <DropdownMenuItem render={<Link href={`/dashboard/edit-donation-request/${request.id}`} />}>
+                    <DropdownMenuItem nativeButton={false} render={<Link href={`/dashboard/edit-donation-request/${request.id}`} />}>
                         <Pencil className="size-4" /> Edit Request
                     </DropdownMenuItem>
                 )}

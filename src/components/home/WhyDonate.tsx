@@ -28,7 +28,7 @@ export default function WhyDonate() {
                             </div>
                         ))}
                     </div>
-                    <Button render={<Link href="/sign-up" />}>
+                    <Button nativeButton={false} render={<Link href="/sign-up" />}>
                         Become a Donor
                         <ArrowRight className="size-4" />
                     </Button>

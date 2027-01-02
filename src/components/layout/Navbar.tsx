@@ -37,8 +37,8 @@ export default function Navbar() {
                         <UserMenu user={user} />
                     ) : (
                         <>
-                            <Button variant="ghost" render={<Link href="/sign-in" />}>Sign In</Button>
-                            <Button render={<Link href="/sign-up" />}>Join as Donor</Button>
+                            <Button nativeButton={false} variant="ghost" render={<Link href="/sign-in" />}>Sign In</Button>
+                            <Button nativeButton={false} render={<Link href="/sign-up" />}>Join as Donor</Button>
                         </>
                     )}
                 </div>
@@ -57,8 +57,8 @@ export default function Navbar() {
                         ))}
                         {!isPending && !isAuthenticated && (
                             <div className="mt-3 grid gap-2 border-t pt-4">
-                                <Button variant="outline" render={<Link href="/sign-in" />} onClick={() => setOpenMenuPath(null)}>Sign In</Button>
-                                <Button render={<Link href="/sign-up" />} onClick={() => setOpenMenuPath(null)}>Join as Donor</Button>
+                                <Button nativeButton={false} variant="outline" render={<Link href="/sign-in" />} onClick={() => setOpenMenuPath(null)}>Sign In</Button>
+                                <Button nativeButton={false} render={<Link href="/sign-up" />} onClick={() => setOpenMenuPath(null)}>Join as Donor</Button>
                             </div>
                         )}
                     </div>

@@ -26,7 +26,7 @@ export default async function DashboardPage() {
                     <p className="text-sm font-semibold text-primary capitalize">{user.role} dashboard</p>
                     <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Welcome, {firstName}!</h2>
                     <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Thank you for being part of BloodBond. Together, we can build a more connected and supportive blood donation community.</p>
-                    <Button render={<Link href="/dashboard/profile" />}>
+                    <Button nativeButton={false} render={<Link href="/dashboard/profile" />}>
                         View My Profile
                         <ArrowRight className="size-4" />
                     </Button>

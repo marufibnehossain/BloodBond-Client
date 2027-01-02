@@ -1,7 +1,7 @@
 "use client";
 
 import { apiRequest } from "./client";
-import type { DonationRequestInput, CreateDonationResponse, DonationRequest, DonationRequestsResponse, DonationStatusFilter, DonationManagementMode, FinalDonationStatus } from "../../types/donation";
+import type { DonationRequestInput, CreateDonationResponse, DonationRequest, DonationRequestsResponse, DonationStatusFilter, DonationManagementMode, FinalDonationStatus, PublicDonationRequestsResponse } from "../../types/donation";
 
 export const createDonationRequest = (input: DonationRequestInput) => apiRequest<CreateDonationResponse>("/donation-requests", {
     method: "POST",
@@ -28,4 +28,14 @@ export const deleteDonationRequest = (id: string) => apiRequest<{ id: string }>(
 export const updateDonationStatus = (id: string, status: FinalDonationStatus) => apiRequest<DonationRequest>(`/donation-requests/${encodeURIComponent(id)}/status`, {
     method: "PATCH",
     body: JSON.stringify({ status })
+}, true);
+
+export const getPublicDonationRequests = (page = 1, limit = 9) => {
+    const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+    return apiRequest<PublicDonationRequestsResponse>(`/donation-requests?${params.toString()}`, { method: "GET" });
+};
+
+export const confirmDonationRequest = (id: string) => apiRequest<DonationRequest>(`/donation-requests/${encodeURIComponent(id)}/confirm`, {
+    method: "PATCH",
+    body: JSON.stringify({})
 }, true);

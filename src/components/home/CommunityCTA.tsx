@@ -13,7 +13,7 @@ export default function CommunityCTA() {
                         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Be someone&apos;s reason to hope.</h2>
                         <p className="leading-relaxed opacity-90">Become part of a community that believes in helping others. Your decision to donate could make a meaningful difference in someone&apos;s life.</p>
                     </div>
-                    <Button size="lg" variant="secondary" className="h-12 shrink-0 px-6 text-primary" render={<Link href="/sign-up" />}>
+                    <Button nativeButton={false} size="lg" variant="secondary" className="h-12 shrink-0 px-6 text-primary" render={<Link href="/sign-up" />}>
                         Join BloodBond
                         <ArrowRight className="size-4" />
                     </Button>

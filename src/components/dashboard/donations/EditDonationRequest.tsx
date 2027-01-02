@@ -57,7 +57,7 @@ export default function EditDonationRequest({ id, user }: EditDonationRequestPro
                 <h2 className="font-semibold">Unable to edit donation request</h2>
                 <p role="alert" className="text-sm text-muted-foreground">{error}</p>
                 <div className="flex flex-wrap justify-center gap-3">
-                    <Button variant="outline" render={<Link href={returnPath} />}>Back to Requests</Button>
+                    <Button nativeButton={false} variant="outline" render={<Link href={returnPath} />}>Back to Requests</Button>
                     <Button onClick={() => { setError(""); setRequest(null); setIsLoading(true); setReloadKey(previous => previous + 1); }}>Try Again</Button>
                 </div>
             </section>
