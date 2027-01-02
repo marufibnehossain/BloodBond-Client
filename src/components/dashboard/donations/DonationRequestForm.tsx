@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 import { CheckCircle2, Droplets, HeartPulse, Hospital, LoaderCircle, Plus, RotateCcw, UserRound } from "lucide-react";
 import { toast } from "sonner";
@@ -14,12 +15,13 @@ import { BLOOD_GROUPS } from "../../../types/user";
 import { districts, getUpazilasByDistrict } from "../../../lib/locations";
 import { getBangladeshDate } from "../../../lib/donation-date";
 import { validateDonationRequest } from "../../../lib/donation-validation";
-import { createDonationRequest } from "../../../lib/api/donation";
+import { createDonationRequest, updateDonationRequest } from "../../../lib/api/donation";
 import type { AuthUser } from "../../../types/auth";
-import type { DonationRequestFormData, DonationRequestFormErrors } from "../../../types/donation";
+import type { DonationRequest, DonationRequestFormData, DonationRequestFormErrors } from "../../../types/donation";
 
-interface CreateDonationFormProps {
+interface DonationRequestFormProps {
     user: AuthUser;
+    request?: DonationRequest;
 }
 
 const initialFormData: DonationRequestFormData = {
@@ -34,8 +36,23 @@ const initialFormData: DonationRequestFormData = {
     requestMessage: ""
 };
 
-export default function CreateDonationForm({ user }: CreateDonationFormProps) {
-    const [formData, setFormData] = useState<DonationRequestFormData>(initialFormData);
+const getInitialFormData = (request?: DonationRequest): DonationRequestFormData => request ? {
+    recipientName: request.recipientName,
+    recipientDistrict: request.recipientDistrict,
+    recipientUpazila: request.recipientUpazila,
+    hospitalName: request.hospitalName,
+    fullAddress: request.fullAddress,
+    bloodGroup: request.bloodGroup,
+    donationDate: request.donationDate,
+    donationTime: request.donationTime,
+    requestMessage: request.requestMessage
+} : initialFormData;
+
+export default function DonationRequestForm({ user, request }: DonationRequestFormProps) {
+    const router = useRouter();
+    const isEditing = !!request;
+    const returnPath = user.role === "admin" ? "/dashboard/all-blood-donation-request" : "/dashboard/my-donation-requests";
+    const [formData, setFormData] = useState<DonationRequestFormData>(() => getInitialFormData(request));
     const [errors, setErrors] = useState<DonationRequestFormErrors>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState("");
@@ -51,7 +68,7 @@ export default function CreateDonationForm({ user }: CreateDonationFormProps) {
     };
 
     const resetForm = () => {
-        setFormData(initialFormData);
+        setFormData(getInitialFormData(request));
         setErrors({});
         setSubmitError("");
         setIsSuccess(false);
@@ -67,20 +84,28 @@ export default function CreateDonationForm({ user }: CreateDonationFormProps) {
         if (Object.keys(validationErrors).length > 0 || !formData.bloodGroup) return;
         setIsSubmitting(true);
         try {
-            await createDonationRequest({
+            const input = {
                 ...formData,
                 bloodGroup: formData.bloodGroup,
                 recipientName: formData.recipientName.trim(),
                 hospitalName: formData.hospitalName.trim(),
                 fullAddress: formData.fullAddress.trim(),
                 requestMessage: formData.requestMessage.trim()
-            });
-            setFormData(initialFormData);
-            setErrors({});
-            setIsSuccess(true);
-            toast.success("Donation request created successfully.");
+            };
+            if (request) {
+                await updateDonationRequest(request.id, input);
+                toast.success("Donation request updated successfully.");
+                router.replace(returnPath);
+                router.refresh();
+            } else {
+                await createDonationRequest(input);
+                setFormData(initialFormData);
+                setErrors({});
+                setIsSuccess(true);
+                toast.success("Donation request created successfully.");
+            }
         } catch (error) {
-            setSubmitError(error instanceof Error ? error.message : "Unable to create donation request.");
+            setSubmitError(error instanceof Error ? error.message : "Unable to save donation request.");
         } finally {
             setIsSubmitting(false);
         }
@@ -98,15 +123,15 @@ export default function CreateDonationForm({ user }: CreateDonationFormProps) {
                 </div>
             )}
             <fieldset disabled={isSubmitting} className="min-w-0 space-y-6">
-                <DonationFormSection title="Requester Information" description="Automatically retrieved from your account." icon={UserRound}>
+                <DonationFormSection title="Requester Information" description={isEditing ? "Original requester information cannot be modified." : "Automatically retrieved from your account."} icon={UserRound}>
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div className="space-y-2">
                             <Label htmlFor="requester-name">Requester Name</Label>
-                            <Input id="requester-name" value={user.name} readOnly className="bg-muted" />
+                            <Input id="requester-name" value={request?.requesterName ?? user.name} readOnly className="bg-muted" />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="requester-email">Requester Email</Label>
-                            <Input id="requester-email" type="email" value={user.email} readOnly className="bg-muted" />
+                            <Input id="requester-email" type="email" value={request ? request.requesterEmail ?? "" : user.email} readOnly className="bg-muted" />
                         </div>
                     </div>
                 </DonationFormSection>
@@ -189,12 +214,13 @@ export default function CreateDonationForm({ user }: CreateDonationFormProps) {
             </fieldset>
             {submitError && <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">{submitError}</p>}
             <div className="flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-muted-foreground">New requests are automatically assigned pending status.</p>
+                <p className="text-sm text-muted-foreground">{isEditing ? "Only pending donation requests can be edited." : "New requests are automatically assigned pending status."}</p>
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
+                    {isEditing && <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => router.push(returnPath)}>Cancel</Button>}
                     <Button type="button" variant="outline" disabled={isSubmitting} onClick={resetForm}><RotateCcw className="size-4" /> Reset</Button>
                     <Button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? <LoaderCircle className="size-4 animate-spin" /> : <Plus className="size-4" />}
-                        {isSubmitting ? "Creating Request..." : "Create Request"}
+                        {isSubmitting ? <LoaderCircle className="size-4 animate-spin" /> : isEditing ? <CheckCircle2 className="size-4" /> : <Plus className="size-4" />}
+                        {isSubmitting ? "Saving..." : isEditing ? "Save Changes" : "Create Request"}
                     </Button>
                 </div>
             </div>

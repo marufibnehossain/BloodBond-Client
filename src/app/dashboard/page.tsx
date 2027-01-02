@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/button";
 import DashboardPageHeader from "../../components/dashboard/DashboardPageHeader";
 import { requireAuth } from "../../lib/require-auth";
 import { canAccessRoute } from "../../lib/route-permissions";
+import DonationRequestsManager from "../../components/dashboard/donations/DonationRequestsManager";
 
 export const metadata: Metadata = {
     title: "Dashboard"
@@ -66,6 +67,9 @@ export default async function DashboardPage() {
                         </div>
                         <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
                     </Link>
+                </div>
+                <div className="mt-6">
+                    {user.role === "donor" && <DonationRequestsManager user={user} mode="personal" recent />}
                 </div>
             </section>
         </>

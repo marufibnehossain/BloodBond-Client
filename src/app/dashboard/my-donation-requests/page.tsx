@@ -1,8 +1,12 @@
-import ProtectedPagePreview from "../../../components/shared/ProtectedPagePreview";
+import type { Metadata } from "next";
 import { requireRouteAccess } from "../../../lib/require-auth";
+import DonationRequestsManager from "../../../components/dashboard/donations/DonationRequestsManager";
+
+export const metadata: Metadata = {
+    title: "My Donation Requests"
+};
 
 export default async function MyDonationRequestsPage() {
     const user = await requireRouteAccess("/dashboard/my-donation-requests");
-
-    return <ProtectedPagePreview title="My donation requests" user={user} />;
+    return <DonationRequestsManager user={user} mode="personal" />;
 }

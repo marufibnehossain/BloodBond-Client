@@ -1,4 +1,5 @@
 import type { BloodGroup } from "./user";
+import type { Pagination } from "./admin";
 
 export const DONATION_STATUSES = ["pending", "inprogress", "done", "canceled"] as const;
 
@@ -33,7 +34,7 @@ export interface DonationRequest extends DonationRequestInput {
     id: string;
     requesterId: string;
     requesterName: string;
-    requesterEmail: string;
+    requesterEmail?: string;
     status: DonationStatus;
     donor: DonationDonor | null;
     createdAt: string;
@@ -44,3 +45,16 @@ export interface CreateDonationResponse {
     id: string;
     status: DonationStatus;
 }
+
+export type DonationStatusFilter = "all" | DonationStatus;
+export type DonationManagementMode = "personal" | "management";
+export type FinalDonationStatus = "done" | "canceled";
+
+export interface DonationRequestsResponse {
+    requests: DonationRequest[];
+    pagination: Pagination;
+}
+
+export type DonationManagementAction =
+    | { request: DonationRequest; type: "delete" }
+    | { request: DonationRequest; type: "status"; value: FinalDonationStatus };

@@ -18,3 +18,17 @@ export const isValidDonationDateTime = (date: string, time: string) => {
     const donationDateTime = new Date(`${date}T${time}:00+06:00`);
     return !Number.isNaN(donationDateTime.getTime()) && donationDateTime.getTime() > Date.now();
 };
+
+export const formatDonationDate = (date: string) => new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Dhaka"
+}).format(new Date(`${date}T00:00:00+06:00`));
+
+export const formatDonationTime = (time: string) => new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Dhaka"
+}).format(new Date(`2000-01-01T${time}:00+06:00`));

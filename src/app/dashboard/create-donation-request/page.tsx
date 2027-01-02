@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireRouteAccess } from "../../../lib/require-auth";
 import DashboardPageHeader from "../../../components/dashboard/DashboardPageHeader";
-import CreateDonationForm from "../../../components/dashboard/donations/CreateDonationForm";
+import DonationRequestForm from "../../../components/dashboard/donations/DonationRequestForm";
 
 export const metadata: Metadata = {
     title: "Create Donation Request"
@@ -12,7 +12,7 @@ export default async function CreateDonationRequestPage() {
     return (
         <>
             <DashboardPageHeader title="Create Donation Request" description="Provide the necessary details to request a blood donation." />
-            <CreateDonationForm user={user} />
+            <DonationRequestForm user={user} />
         </>
     );
 }
