@@ -1,8 +1,12 @@
-import ProtectedPagePreview from "../../../components/shared/ProtectedPagePreview";
+import type { Metadata } from "next";
 import { requireRouteAccess } from "../../../lib/require-auth";
+import UsersManager from "../../../components/dashboard/users/UsersManager";
+
+export const metadata: Metadata = {
+    title: "All Users"
+};
 
 export default async function AllUsersPage() {
     const user = await requireRouteAccess("/dashboard/all-users");
-
-    return <ProtectedPagePreview title="All users" user={user} />;
+    return <UsersManager currentUserId={user.id} />;
 }
